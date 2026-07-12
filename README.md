@@ -11,6 +11,8 @@ Turn supplied scripts, briefs, assets, footage notes, or approved storyboards in
 - Talking-head B-roll and cutaway plans
 - Storyboards, scene continuity, and failed-clip repair
 
+Each route includes a fill-in production brief, a prompt preamble, and a lightweight Markdown validator.
+
 It creates editable plans and prompts; it does not fabricate product claims, people, voices, or unavailable Seedance controls.
 
 ## Install

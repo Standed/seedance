@@ -18,7 +18,7 @@ Plan and prompt video production from material the user can verify. This skill p
 | Product demo / explainer | Feature facts and product references | Demo sequence, proof beats, prompts |
 | Repair / continuation | Failed clip plus the desired correction | Focused repair prompt and preserved state |
 
-Read `references/video-routes.md` for the chosen route. Read `references/production-contract.md` before any multi-clip production task. Read `references/prompt-patterns.md` while writing or repairing prompts.
+Read `references/video-routes.md` for the chosen route. Read `references/route-templates.md` to produce a route-specific brief and prompt preamble. Read `references/production-contract.md` before any multi-clip production task. Read `references/prompt-patterns.md` while writing or repairing prompts.
 
 ## Honest boundary
 
@@ -49,13 +49,19 @@ Use the structure in `references/prompt-patterns.md`: references, start state, c
 
 ### 5. QA the pack
 
+Validate the route brief first:
+
+```bash
+python3 scripts/validate_video_plan.py --route short-video path/to/plan.md
+```
+
 For a multi-clip pack, run:
 
 ```bash
 python3 scripts/validate_prompt_pack.py path/to/prompt-pack.md
 ```
 
-Resolve errors. Treat warnings as a prompt to manually check whether the next clip has enough inherited state.
+Replace `short-video` with `marketing`, `talking-head`, `product-demo`, or `narrative` as appropriate. Resolve errors. Treat warnings as a prompt to manually check whether the next clip has enough inherited state.
 
 ## Delivery
 
