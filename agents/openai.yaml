@@ -1,4 +1,4 @@
 interface:
   display_name: "Seedance2.5"
-  short_description: "Build Seedance2.5 video prompts with continuity control."
-  default_prompt: "Use $seedance-2-5 to turn this script into a Seedance2.5 shot plan and prompt pack."
+  short_description: "Plan Seedance2.5 videos from scripts, briefs, and assets."
+  default_prompt: "Use $seedance-2-5 to turn this brief into a Seedance2.5 video plan and prompt pack."

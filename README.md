@@ -1,8 +1,17 @@
 # Seedance2.5
 
-An independent Seedance2.5 skill for AI video and short-drama production.
+An independent Seedance2.5 skill for AI video production.
 
-Turn a script or approved storyboard into scene cards, continuity-safe clip prompts, reference maps, and pre-generation QA.
+Turn supplied scripts, briefs, assets, footage notes, or approved storyboards into Seedance-ready plans, prompts, and QA.
+
+## Supports
+
+- AI short videos and narrative short dramas
+- Marketing videos, product videos, and demos
+- Talking-head B-roll and cutaway plans
+- Storyboards, scene continuity, and failed-clip repair
+
+It creates editable plans and prompts; it does not fabricate product claims, people, voices, or unavailable Seedance controls.
 
 ## Install
 

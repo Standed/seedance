@@ -1,102 +1,62 @@
 ---
 name: seedance-2-5
-description: Seedance2.5 skill for AI video and short-drama production. Use whenever a user mentions Seedance2.5, Seedance 2.5, AI video, video prompts, short dramas, storyboards, scene cards, or continuity QA, and turn an existing script, scene outline, or approved storyboard into continuity-safe video prompts and clip plans; do not invent a screenplay or claim platform limits without checking the active Seedance interface.
+description: Seedance2.5 skill for AI video production. Use whenever a user mentions Seedance2.5, Seedance 2.5, AI video, short videos, marketing videos, product demos, talking-head videos, video prompts, storyboards, scene cards, B-roll, video repair, or continuity QA. Turn supplied scripts, briefs, assets, footage notes, or approved storyboards into grounded Seedance-ready plans, prompts, and checks; do not invent product claims, fabricate people, or claim platform controls without checking the active Seedance interface.
 ---
 
 # Seedance2.5
 
-Convert a supplied script into an executable prompt pack. Preserve the screenplay's facts and track what must remain true from one generated clip to the next.
+Plan and prompt video production from material the user can verify. This skill produces an editable production plan and prompt pack; the active Seedance interface determines the generation controls and renders the final media.
 
-## Guardrails
+## Capabilities
 
-- Start from a script, scene outline, or approved storyboard. Ask for the missing source material; do not silently invent plot, characters, props, dialogue, or product settings.
-- Treat the active Seedance UI/API as the authority for duration, aspect ratio, audio, edit, and reference-asset capabilities. Do not hard-code model limits, prices, model IDs, or unverified syntax.
-- Use only reference assets the user owns or has permission to use. Do not request imitation of protected characters, living performers, or identifiable private people without authorization.
-- Keep user-provided dialogue verbatim. If it does not fit a clip, flag the timing conflict and propose a split; never rewrite it to make it fit.
-- Distinguish confirmed facts from working assumptions. A confirmed scene state must not drift in a later clip unless the script explicitly changes it.
+| Route | Minimum input | Deliverable |
+| --- | --- | --- |
+| Narrative / short drama | Script or storyboard | Scene ledger, clip plan, continuity-safe prompts |
+| AI short video | Topic, hook, or short script | Beat sheet, visual beats, video prompts |
+| Marketing / product video | Product brief plus approved claims/assets | Claim-safe visual plan, shot list, prompts |
+| Talking-head video | Speech script, transcript, or footage notes | B-roll and cutaway plan, prompts, edit notes |
+| Product demo / explainer | Feature facts and product references | Demo sequence, proof beats, prompts |
+| Repair / continuation | Failed clip plus the desired correction | Focused repair prompt and preserved state |
 
-## Route the request
+Read `references/video-routes.md` for the chosen route. Read `references/production-contract.md` before any multi-clip production task. Read `references/prompt-patterns.md` while writing or repairing prompts.
 
-Choose the smallest route that produces the requested artifact.
+## Honest boundary
 
-| Request | Output |
-| --- | --- |
-| Script to production plan | Scene ledger, clip plan, then prompt pack |
-| Approved storyboard to prompts | Prompt pack, carrying over its shot facts |
-| One failing clip | Repair prompt plus the state that must stay fixed |
-| Visual exploration before video | Still/keyframe prompts and reference-asset map |
+- Preserve supplied facts, dialogue, people, products, and reference assets. Ask rather than fill gaps with plausible fiction.
+- Build prompts, plans, and QA; do not claim to render the final video, clone a person, create a voice, or use a platform feature unless the active interface supports it.
+- Require authorization for reference images, videos, voices, performers, and brands. Do not imitate protected characters or living performers without permission.
+- Treat the active Seedance UI/API as authoritative for duration, aspect ratio, audio, editing, and reference-asset controls.
 
-Read `references/production-contract.md` before every production task. Read `references/prompt-patterns.md` when drafting or repairing prompts. Run `scripts/validate_prompt_pack.py` before handing over a multi-clip prompt pack.
+## Workflow
 
-## Core workflow
+### 1. Lock the production brief
 
-### 1. Establish the production contract
+Record only what changes the output: target audience and platform, source material, approved facts/assets, delivery format, sound policy, and whether the work is `draft` or `locked`.
 
-Collect only the information needed to proceed:
+For marketing work, use only claims supported by the user’s brief. For talking-head work, keep the supplied language intact and plan supporting visuals rather than rewriting the speaker’s voice.
 
-- source range: episode, scene, or the exact lines to adapt;
-- intended delivery: aspect ratio, language, target platform, and active Seedance controls the user can actually select;
-- approved character, location, prop, voice, and style references;
-- sound policy: native dialogue/audio, effects only, silent picture, or post-production audio;
-- mode: `draft` for assumptions or `locked` for user-approved scene facts.
+### 2. Select the smallest route
 
-If the user asks for a fast pass, state the assumptions in a small `Assumptions` block and mark the resulting plan `draft`.
+Do not force every request through a screenplay workflow. A 15-second product demo needs proof beats; a talking-head edit needs B-roll timing; a short drama needs a scene ledger. Use the relevant route template and omit unrelated deliverables.
 
-### 2. Build the scene ledger before prompts
+### 3. Plan before prompting
 
-For each scene, write a compact ledger with:
+Make the visible story clear before adding style words. Each clip needs a purpose, an opening state, one playable change, and an ending state. Carry confirmed state forward; do not reset people, props, location, lighting, or product details between clips.
 
-- stable visual anchors: location, time, lighting source, costume state, key props;
-- opening positions: every on-screen character's position, direction, eyeline, and distance;
-- dramatic turn: the one event the viewer must understand;
-- closing state: the final visible positions, prop states, and emotional beat;
-- unknowns that need confirmation.
+### 4. Write prompts in production order
 
-The closing state of one clip becomes the opening constraint of the next. Do not reset characters to the first frame of the scene.
+Use the structure in `references/prompt-patterns.md`: references, start state, camera/action, dialogue/sound, end state, and only necessary constraints. Prefer observable direction over vague labels such as “premium” or “cinematic.”
 
-### 3. Plan clips around playable beats
+### 5. QA the pack
 
-Make each clip carry one clear change: reveal, decision, approach, interruption, reversal, or reaction. Use a cut when a continuous action, dialogue turn, or spatial change would overload the selected clip duration.
-
-Keep the plan table concise:
-
-| Clip | Script range | Opening state | Dramatic beat | Camera plan | Closing state | Assets |
-| --- | --- | --- | --- | --- | --- | --- |
-
-Do not confuse a generation clip with one camera shot. A clip may contain a deliberate shot sequence when the active product mode supports it; otherwise split the beat rather than piling instructions into a single prompt.
-
-### 4. Write one prompt per clip
-
-Use the prompt structure in `references/prompt-patterns.md`. State facts in production order:
-
-1. continuity and required references;
-2. opening frame and spatial relationships;
-3. subject action and performance beat;
-4. camera progression and edit/shot order;
-5. spoken dialogue or the chosen sound policy;
-6. closing frame that the next clip must inherit;
-7. only necessary negative constraints.
-
-Use concrete, observable instructions. Replace vague directions such as “cinematic and emotional” with the action, eyeline, framing, movement, lighting, and final pose that make the beat visible.
-
-### 5. QA and hand off
-
-Run the validator over the Markdown prompt pack:
+For a multi-clip pack, run:
 
 ```bash
 python3 scripts/validate_prompt_pack.py path/to/prompt-pack.md
 ```
 
-Resolve errors before delivery. Review warnings manually: they identify missing information, not model failures. Deliver the scene ledger, clip plan, prompt pack, reference-asset map, and a short list of unresolved assumptions.
+Resolve errors. Treat warnings as a prompt to manually check whether the next clip has enough inherited state.
 
-## Output contract
+## Delivery
 
-For multi-clip work, use this order:
-
-1. `Production contract`
-2. `Scene ledger`
-3. `Clip plan`
-4. `Prompt pack` with `## Clip N` sections
-5. `QA result` and unresolved items
-
-Keep prompts in the language most likely to work in the user's active interface. Preserve dialogue exactly in the language supplied by the user unless they explicitly ask for translation.
+Return only the route-relevant artifacts: brief, fact/asset list, beat or clip plan, prompt pack, and unresolved assumptions. For multi-clip work, include the validator result.
