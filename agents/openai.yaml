@@ -1,4 +1,4 @@
 interface:
-  display_name: "Seedance 2.5 Short Drama"
-  short_description: "Turn short-drama scripts into continuity-safe Seedance prompts."
-  default_prompt: "Use $seedance-2-5-short-drama to turn this script into a Seedance 2.5 shot plan and prompt pack."
+  display_name: "Seedance"
+  short_description: "Build Seedance 2.5 video prompts with continuity control."
+  default_prompt: "Use $seedance to turn this script into a Seedance 2.5 shot plan and prompt pack."

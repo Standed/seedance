@@ -1,9 +1,9 @@
 ---
-name: seedance-2-5-short-drama
-description: Turn an existing short-drama script, scene outline, or approved storyboard into continuity-safe Seedance 2.5 prompt packs. Use for scene cards, clip plans, reference-asset maps, dialogue-aware video prompts, and pre-generation QA for AI short dramas; do not use to invent a screenplay from nothing or to claim current product limits without checking the user's active Seedance interface.
+name: seedance
+description: Seedance 2.5 skill for AI video and short-drama production. Use to turn an existing script, scene outline, or approved storyboard into continuity-safe video prompts, scene cards, clip plans, reference-asset maps, and pre-generation QA; do not use to invent a screenplay or claim platform limits without checking the active Seedance interface.
 ---
 
-# Seedance 2.5 Short Drama
+# Seedance
 
 Convert a supplied script into an executable prompt pack. Preserve the screenplay's facts and track what must remain true from one generated clip to the next.
 
